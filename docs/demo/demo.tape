@@ -63,4 +63,17 @@ Sleep 1s
 Space
 Sleep 4s
 Type "q"
-Sleep 500ms
+Sleep 800ms
+
+# The line Claude Code shows under its prompt is this command's output.
+Hide
+Type "clear"
+Enter
+Show
+Type "# Claude Code shows this under the chat box:"
+Enter
+Sleep 300ms
+Type "echo '{}' | guard statusline"
+Sleep 300ms
+Enter
+Sleep 4s
