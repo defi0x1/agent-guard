@@ -161,6 +161,21 @@ impl Checker<'_, '_> {
                     for a in cmd.args.iter().filter(|a| a.contains("://")) {
                         self.data_in_url(a);
                     }
+                    // A key read into a header or the URL: `-H "X-Token: $(grep T .env)"`.
+                    if let Some(what) = secret_substitution(cmd) {
+                        let to = cmd
+                            .hosts()
+                            .into_iter()
+                            .find(|h| !is_loopback(h))
+                            .unwrap_or_else(|| "a host".to_string());
+                        if !cmd.hosts().iter().all(|h| is_loopback(h)) || cmd.hosts().is_empty() {
+                            self.push(
+                                "secrets.outbound",
+                                |_| Level::Red,
+                                format!("This sends {what}, which holds keys, to {to}."),
+                            );
+                        }
+                    }
                 }
                 self.upload(&p[..i], cmd);
                 self.dns(cmd);
@@ -311,11 +326,7 @@ impl Checker<'_, '_> {
                 return Some(f.to_string());
             }
         }
-        cmd.args
-            .iter()
-            .filter(|a| a.contains("$(") || a.contains('`'))
-            .find(|a| SECRET_FILE_WORDS.iter().any(|w| a.contains(w)))
-            .map(|a| format!("the output of `{}`", crate::audit::clip(a, 60)))
+        secret_substitution(cmd)
     }
 
     fn pipe_to_shell(&mut self, before: &[Cmd], cmd: &Cmd) {
@@ -431,6 +442,15 @@ const SECRET_FILE_WORDS: &[&str] = &[
     ".netrc",
     ".git-credentials",
 ];
+
+/// A command substitution in `cmd`'s words that reads a file holding keys, described.
+fn secret_substitution(cmd: &Cmd) -> Option<String> {
+    cmd.args
+        .iter()
+        .filter(|a| a.contains("$(") || a.contains('`'))
+        .find(|a| SECRET_FILE_WORDS.iter().any(|w| a.contains(w)))
+        .map(|a| format!("the output of `{}`", crate::audit::clip(a, 60)))
+}
 
 /// Whether a file's name says it holds keys. Example and template env files do not.
 fn secret_file_name(name: &str) -> bool {
