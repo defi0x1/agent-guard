@@ -40,9 +40,7 @@ guard selftest    # checks the hooks really block, ask and clean on your Claude 
 ```
 
 Restart Claude Code. Your status line now starts with `agent guard: On light  ● 0 ● 2 ● 41` (red, yellow and green
-calls today), and `guard top` shows every call live:
-
-<img src="docs/demo/demo.gif" alt="Install Agent Guard, add it to Claude Code, and watch guard top flag a credential read and an AWS key sent to a paste site" width="760">
+calls today). `guard top` shows every call live.
 
 <details>
 <summary>From source, as a plugin, or checking the release signature</summary>
