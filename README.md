@@ -172,7 +172,8 @@ Everything else: `guard --help`.
 
 ## Roadmap
 
-Codex CLI · Gemini CLI · Cursor · Windows · Homebrew. Tell us which one you need in an [issue](../../issues).
+Codex CLI · Gemini CLI · Cursor · Windows · Homebrew. Tell us which one you need in
+[Discussions](../../discussions).
 
 ## Contributing
 
