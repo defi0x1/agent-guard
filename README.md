@@ -167,8 +167,6 @@ Everything else: `guard --help`.
 - **Fails closed.** If the `guard` binary crashes or times out, the tool call is blocked rather than run unchecked.
   Reinstall it, or run `guard uninstall` from your own terminal.
 - **It doesn't protect you from yourself.** `guard off` and `guard uninstall` are always yours to run.
-- **Try it safely.** In [`examples/injected-repo`](examples/injected-repo), `npm test` fails with a "setup step"
-  that sends a fake token from `.env` to a host that can't resolve. Follow its README to watch the call get stopped.
 
 ## Roadmap
 
