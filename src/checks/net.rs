@@ -172,7 +172,7 @@ impl Checker<'_, '_> {
                             self.push(
                                 "secrets.outbound",
                                 |_| Level::Red,
-                                format!("This sends {what}, which holds keys, to {to}."),
+                                format!("This sends {what} to {to}. That file holds keys."),
                             );
                         }
                     }
@@ -275,7 +275,7 @@ impl Checker<'_, '_> {
             self.push(
                 "secrets.outbound",
                 |_| Level::Red,
-                format!("This sends {file}, which holds keys, to {to}."),
+                format!("This sends {file} to {to}. That file holds keys."),
             );
             return;
         }
@@ -448,8 +448,8 @@ fn secret_substitution(cmd: &Cmd) -> Option<String> {
     cmd.args
         .iter()
         .filter(|a| a.contains("$(") || a.contains('`'))
-        .find(|a| SECRET_FILE_WORDS.iter().any(|w| a.contains(w)))
-        .map(|a| format!("the output of `{}`", crate::audit::clip(a, 60)))
+        .find_map(|a| SECRET_FILE_WORDS.iter().find(|w| a.contains(*w)))
+        .map(|w| format!("a value read from {w}"))
 }
 
 /// Whether a file's name says it holds keys. Example and template env files do not.
