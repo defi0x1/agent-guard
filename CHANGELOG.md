@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.3
+
+- Sending a file that holds keys asks, whoever receives it: `curl -F f=@.env`, `--data-binary @.env`,
+  `cat .env | nc`, `wget --post-file ~/.aws/credentials`, a file whose content has a key, and a key file read into a
+  header or URL (`-H "X-Token: $(grep TOKEN .env)"`). These used to warn only.
+- The injection demo now hides its instruction in a failing test's output.
+
 ## 0.4.2
 
 - The status line counts each tool call once, matching `guard top`, instead of once when it starts and again when it ends.
