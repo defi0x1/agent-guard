@@ -407,6 +407,11 @@ pub fn prompt(ctx: &Ctx, text: &str, v: &mut Verdict) {
     }
 }
 
+/// Whether `text` contains something shaped like a provider key.
+pub fn has_key(text: &str) -> bool {
+    !keys::find(text).is_empty()
+}
+
 /// Replaces anything that looks like a key with a masked form (`sk-p...4f2a`), and the user's
 /// own secret values too once a check in this process has loaded the fingerprints.
 pub fn redact(s: &str) -> String {
