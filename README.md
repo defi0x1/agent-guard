@@ -9,7 +9,7 @@ It checks every tool call before it runs, so a prompt-injected agent can't leak 
 [![Release](https://img.shields.io/github/v/release/defi0x1/agent-guard)](https://github.com/defi0x1/agent-guard/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-<img src="docs/demo/demo.gif" alt="Install Agent Guard, add it to Claude Code, and watch guard top flag a credential read and an AWS key sent to a paste site" width="760">
+<img src="docs/demo/attack.gif" alt="A failing test asks for a setup command that sends a token from .env to an outside server; Claude runs it and Agent Guard stops the call" width="760">
 
 </div>
 
@@ -40,7 +40,9 @@ guard selftest    # checks the hooks really block, ask and clean on your Claude 
 ```
 
 Restart Claude Code. Your status line now starts with `agent guard: On light  ● 0 ● 2 ● 41` (red, yellow and green
-calls today).
+calls today), and `guard top` shows every call live:
+
+<img src="docs/demo/demo.gif" alt="Install Agent Guard, add it to Claude Code, and watch guard top flag a credential read and an AWS key sent to a paste site" width="760">
 
 <details>
 <summary>From source, as a plugin, or checking the release signature</summary>
