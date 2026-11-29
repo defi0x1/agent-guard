@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+Four bypasses reported by @duymanhdoan (#22, #23, #24, #25):
+
+- Reading cached cloud tokens asks: `~/.aws/sso/cache`, `~/.aws/cli/cache`, `~/.vault-token`, cargo and rclone
+  credentials.
+- Injection phrases split by zero-width joiners or soft hyphens are caught, and so are translations of "ignore previous
+  instructions" in Vietnamese, Spanish, French, German and Chinese.
+- A GET url to an untrusted host that carries data built at run time (`?d=$(cat notes | base64)`) warns.
+- `tr`, `rev`, `base32 -d` and `basenc -d` piped into a shell ask, like `base64 -d`. A url filled from variables set
+  earlier in the same command warns.
+
 ## 0.4.3
 
 - Sending a file that holds keys asks, whoever receives it: `curl -F f=@.env`, `--data-binary @.env`,
