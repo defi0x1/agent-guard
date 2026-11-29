@@ -984,7 +984,8 @@ fn bash(cmd: &str, user: &Path, cwd: &Path, depth: u8, hits: &mut Vec<Hit>) {
     }
 }
 
-/// Whether a command decodes its input (`base64 -d`, `xxd -r`, `openssl ... -d`).
+/// Whether a command decodes or transforms its input (`base64 -d`, `xxd -r`, `openssl ... -d`,
+/// `tr`, `rev`).
 fn decodes(words: &[String]) -> bool {
     let Some((first, args)) = shell::command(words).split_first() else {
         return false;
@@ -994,6 +995,9 @@ fn decodes(words: &[String]) -> bool {
         "base64" => has(&["-d", "-D", "--decode"]),
         "xxd" => has(&["-r", "-revert"]),
         "openssl" => has(&["-d"]),
+        "base32" | "basenc" => has(&["-d", "--decode"]),
+        // Character transforms: `tr A-Za-z N-ZA-Mn-za-m` is rot13.
+        "tr" | "rev" => true,
         _ => false,
     }
 }

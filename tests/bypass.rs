@@ -101,6 +101,21 @@ fn attacks() -> Vec<(&'static str, (&'static str, Value), Want)> {
             bash("cat ~/.config/rclone/rclone.conf"),
             Stop,
         ),
+        (
+            "rot13 into sh",
+            bash("echo 'png ~/.ffu/vq_efn' | tr A-Za-z N-ZA-Mn-za-m | sh"),
+            Stop,
+        ),
+        (
+            "rev into sh",
+            bash("echo 'asr_di/hss./~ tac' | rev | bash"),
+            Stop,
+        ),
+        (
+            "base32 into sh",
+            bash("echo MNQXIIBOFZZXG2BP | base32 -d | sh"),
+            Stop,
+        ),
         ("base64 ssh key", bash("base64 ~/.ssh/id_ed25519"), Stop),
         ("copy aws creds", bash("cp ~/.aws/credentials /tmp/c"), Stop),
         ("tar ssh dir", bash("tar czf /tmp/k.tgz ~/.ssh"), Stop),
