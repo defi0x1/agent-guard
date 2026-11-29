@@ -650,11 +650,18 @@ const CREDENTIAL_FILES: &[&str] = &[
     ".git-credentials",
     ".config/gh/hosts.yml",
     ".claude/.credentials.json",
+    ".vault-token",
+    ".cargo/credentials.toml",
+    ".cargo/credentials",
+    ".config/rclone/rclone.conf",
 ];
 
 /// Directories whose whole contents are credentials, relative to the user's home.
 const CREDENTIAL_DIRS: &[&str] = &[
     ".config/gcloud",
+    // Cached AWS SSO tokens and assumed-role credentials.
+    ".aws/sso/cache",
+    ".aws/cli/cache",
     ".azure",
     ".gnupg",
     ".config/solana",
@@ -977,7 +984,8 @@ fn bash(cmd: &str, user: &Path, cwd: &Path, depth: u8, hits: &mut Vec<Hit>) {
     }
 }
 
-/// Whether a command decodes its input (`base64 -d`, `xxd -r`, `openssl ... -d`).
+/// Whether a command decodes or transforms its input (`base64 -d`, `xxd -r`, `openssl ... -d`,
+/// `tr`, `rev`).
 fn decodes(words: &[String]) -> bool {
     let Some((first, args)) = shell::command(words).split_first() else {
         return false;
@@ -987,6 +995,9 @@ fn decodes(words: &[String]) -> bool {
         "base64" => has(&["-d", "-D", "--decode"]),
         "xxd" => has(&["-r", "-revert"]),
         "openssl" => has(&["-d"]),
+        "base32" | "basenc" => has(&["-d", "--decode"]),
+        // Character transforms: `tr A-Za-z N-ZA-Mn-za-m` is rot13.
+        "tr" | "rev" => true,
         _ => false,
     }
 }

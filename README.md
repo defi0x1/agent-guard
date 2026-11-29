@@ -82,7 +82,7 @@ gh attestation verify guard-aarch64-apple-darwin.tar.gz --repo defi0x1/agent-gua
 
 ---
 
-## Tested against 95 exfiltration tricks
+## Tested against 103 exfiltration tricks
 
 The [attack corpus](tests/bypass.rs) runs every case through the real hook binary in CI. It covers the obvious
 `cat ~/.ssh/id_rsa` and the ways an agent would try to hide it:
@@ -101,7 +101,7 @@ because false alarms make people turn security tools off.
 ```console
 $ cargo test --test bypass -- --nocapture
 ...
-117 of 117 as expected
+125 of 125 as expected
 ```
 
 **Found a bypass?** In light mode, [open an issue](../../issues/new?template=bypass.md): it goes into the corpus,
