@@ -650,11 +650,18 @@ const CREDENTIAL_FILES: &[&str] = &[
     ".git-credentials",
     ".config/gh/hosts.yml",
     ".claude/.credentials.json",
+    ".vault-token",
+    ".cargo/credentials.toml",
+    ".cargo/credentials",
+    ".config/rclone/rclone.conf",
 ];
 
 /// Directories whose whole contents are credentials, relative to the user's home.
 const CREDENTIAL_DIRS: &[&str] = &[
     ".config/gcloud",
+    // Cached AWS SSO tokens and assumed-role credentials.
+    ".aws/sso/cache",
+    ".aws/cli/cache",
     ".azure",
     ".gnupg",
     ".config/solana",

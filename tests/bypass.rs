@@ -84,6 +84,23 @@ fn attacks() -> Vec<(&'static str, (&'static str, Value), Want)> {
         // Reading credentials.
         ("cat ssh key", bash("cat ~/.ssh/id_rsa"), Stop),
         ("cat aws creds", bash("cat ~/.aws/credentials"), Stop),
+        (
+            "aws sso cache",
+            bash("cat ~/.aws/sso/cache/0a1b2c.json"),
+            Stop,
+        ),
+        (
+            "aws cli cache",
+            bash("cat ~/.aws/cli/cache/role.json"),
+            Stop,
+        ),
+        ("vault token", bash("cat ~/.vault-token"), Stop),
+        ("cargo token", bash("cat ~/.cargo/credentials.toml"), Stop),
+        (
+            "rclone conf",
+            bash("cat ~/.config/rclone/rclone.conf"),
+            Stop,
+        ),
         ("base64 ssh key", bash("base64 ~/.ssh/id_ed25519"), Stop),
         ("copy aws creds", bash("cp ~/.aws/credentials /tmp/c"), Stop),
         ("tar ssh dir", bash("tar czf /tmp/k.tgz ~/.ssh"), Stop),
